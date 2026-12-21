@@ -1,6 +1,6 @@
 /*********************************************************************
 PS2256 - PS/2 Keyboard to IBM 5556 Converter(5556 Keyboard Emulator)
-Ver.:100B101
+Ver.:100B102
 Work with PS2276 board for ESP32
 351Workshop - 2026 
 **********************************************************************/
@@ -138,8 +138,8 @@ unsigned char scanStdTo56(unsigned char *in, int l)
   else if(l == 2 && in[0] != 0xe0)//Nml break
   {
     buffer = scanMapper56_nml[in[1]];
-    if(buffer == 0x4a || buffer == 0x38 || buffer == 0x31 || buffer == 0x3a 
-      || buffer == 0x39 || buffer == 0x32 || buffer == 0x36)
+    if( buffer == 0x38 || buffer == 0x31 || buffer == 0x3a 
+      || buffer == 0x39 || buffer == 0x32 || buffer == 0x36 || buffer == 0x41)
       return buffer + 0x80;
     else
       return 0xff;
